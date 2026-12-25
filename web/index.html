@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#064c43">
+  <title>آیه‌یاب | LiveSpeechSeeker</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <div class="brand">
+   <svg width="45" height="44" viewBox="0 0 50 48" fill="none" aria-hidden="true">
+    <path d="M3 15q14 1 20 12v15Q14 33 3 33zM47 15q-14 1-20 12v15q9-9 20-9z" fill="currentColor"/>
+    <path d="M3 38q11 0 19 6M47 38q-11 0-19 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M25 3v16M19 8v8M31 8v8M13 11v2M37 11v2" stroke="#c39746" stroke-width="3.2" stroke-linecap="round"/>
+   </svg>
+   <b>آیه‌یاب</b>
+  </div>
+  <nav aria-label="بخش‌ها">
+   <button id="home" aria-current="page"><i data-icon="voice"></i>تشخیص زنده</button>
+   <button id="saved"><i data-icon="bookmark"></i>نشان‌شده‌ها</button>
+   <button id="history"><i data-icon="history"></i>تاریخچه</button>
+  </nav>
+  <div class="tools">
+   <button id="help" class="icon" title="راهنما" aria-label="راهنما"><i data-icon="help"></i></button>
+   <button id="settings" class="icon" title="تنظیمات" aria-label="تنظیمات"><i data-icon="settings"></i></button>
+   <button id="theme" class="icon" title="حالت تیره" aria-label="حالت تیره"><i data-icon="moon"></i></button>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <section class="hero">
+   <div>
+    <h1>تشخیص زنده آیات قرآن</h1>
+    <p>بخشی از یک آیه را بخوانید تا متن کامل و نشانی آن را ببینید.</p>
+    <div class="actions">
+      <button class="primary" id="record" disabled><i data-icon="mic"></i><span>شروع ضبط زنده</span></button>
+      <button id="audioFile" disabled><i data-icon="upload"></i>انتخاب فایل صوتی</button>
+      <input type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac" id="file" hidden>
+    </div>
+    <div id="status" role="status"><i data-icon="shield"></i><span>در حال آماده‌سازی مدل‌های گفتار…</span></div>
+   </div>
+ </section>
+ <div id="notice" role="alert" hidden></div>
+ <div class="columns">
+  <section class="card result">
+   <div class="heading">
+    <h2><i data-icon="book"></i><span id="resultTitle">متن آیه</span></h2>
+    <span class="tag" id="type">نمونه</span>
+    <div class="end">
+      <button class="icon" id="copyVerse" aria-label="کپی آیه" title="کپی آیه" disabled><i data-icon="copy"></i></button>
+      <button class="icon" id="pin" aria-label="نشان کردن آیه" title="نشان کردن آیه" disabled><i data-icon="bookmark"></i></button>
+    </div>
+   </div>
+   <div id="verseArea" aria-live="polite">
+     <div id="citation" class="citation"></div>
+     <p id="verse" lang="ar" dir="rtl"></p>
+     <p id="hint" hidden></p>
+   </div>
+   <div id="paging">
+     <button id="prev" aria-label="قبلی"><i data-icon="right"></i><span>آیه قبلی</span></button>
+     <span id="position"></span>
+     <button id="next" aria-label="بعدی"><span>آیه بعدی</span><i data-icon="left"></i></button>
+   </div>
+  </section>
+  <section class="card speech">
+   <div class="heading">
+    <h2><i data-icon="voice"></i>متن گفتار</h2>
+    <div class="end">
+     <div id="clock"><span></span><time dir="ltr">۰۰:۰۰</time></div>
+     <button class="icon" id="copyText" aria-label="کپی متن" title="کپی متن" disabled><i data-icon="copy"></i></button>
+    </div>
+   </div>
+   <div id="readout">
+    <div id="levels"><canvas width="600" height="130" aria-hidden="true"></canvas><p>منتظر شروع ضبط…</p></div>
+    <div id="tracks" hidden>
+     <div class="tabs">
+      <button id="fa" aria-pressed="true">فارسی</button>
+      <button id="ar" aria-pressed="false">عربی</button>
+      <button id="review" aria-pressed="false" hidden>بازبینی فارسی</button>
+      <button class="icon" id="clear" aria-label="پاک کردن این گفتار" title="پاک کردن این گفتار"><i data-icon="trash"></i></button>
+     </div>
+     <div id="transcript" tabindex="0" dir="auto"><span></span><em></em></div>
+    </div>
+   </div>
+   <form id="search" role="search">
+     <input type="search" id="query" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="170" aria-label="جست‌وجوی دستی آیه" placeholder="بخشی از آیه را بنویسید…">
+     <button type="submit" aria-label="جست‌وجوی آیه" title="جست‌وجوی آیه" disabled><i data-icon="search"></i></button>
+   </form>
+  </section>
+ </div>
+ <footer><span><i data-icon="lock"></i>صدا و متن گفتار فقط روی دستگاه شما پردازش می‌شوند.</span><button id="sources">منابع و مدل‌ها<i data-icon="left"></i></button></footer>
+</main>
+<dialog id="modal">
+ <div class="heading"><h2 id="modalTitle"></h2><button id="close" class="end icon" aria-label="بستن"><i data-icon="close"></i></button></div>
+ <div id="content"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
